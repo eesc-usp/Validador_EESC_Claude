@@ -1,0 +1,195 @@
+% PDF de teste (sintético): padrões do modelo USPSC/abnTeX2 que geravam marcações falsas (v3.7.0), num TCC
+% de 145 páginas.
+% - referência do trabalho acima do resumo/abstract com o título em negrito ocupando uma linha inteira;
+% - lista de siglas e de símbolos recuada (sigla, espaço, significado), uma entrada sem tabulação ("AISWEB ...");
+% - título de apêndice centralizado em duas linhas, a primeira ocupando a largura toda;
+% - folha de abertura "APÊNDICES" sem número de página;
+% - ilustração com o título embaixo e a fonte dentro do título ("- fonte: (Silva, 2020)");
+% - parágrafo interrompido por uma figura no pé da página e por uma tabela, continuando depois delas;
+% - listagem de código numa moldura (lida como tabela);
+% - referências alinhadas à esquerda, separadas por espaço, frente e verso, com entidade autora;
+% - aspas retas digitadas no LaTeX ("ABUSE''), siglas, MATLAB e código de procedimento ("PAJEM 4A").
+% Compilar: pdflatex exemplo_latex_uspsc.tex
+\documentclass[12pt,a4paper,twoside]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[inner=3cm,outer=2cm,top=3cm,bottom=2cm,headsep=0.6cm,headheight=14pt]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\fancyhf{}
+\fancyhead[RO,LE]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\onehalfspacing
+\setlength{\parindent}{1.3cm}
+\lstset{basicstyle=\ttfamily\small, numbers=left, numberstyle=\tiny, frame=single, breaklines=true,
+        columns=fullflexible, keepspaces=true}
+\newcommand{\titulosemnumero}[1]{\cleardoublepage\thispagestyle{empty}\begin{center}\bfseries\sffamily #1\end{center}\vspace{0.8cm}}
+\newcommand{\sigla}[2]{\noindent\hspace{0.8cm}\makebox[2.4cm][l]{#1}#2\par\vspace{0.35cm}}
+\newcommand{\refer}[1]{\noindent #1\par\vspace{0.45cm}}
+\begin{document}
+\pagestyle{empty}
+\pagenumbering{arabic}
+
+\begin{center}
+GUSTAVO FERNANDES\par\vspace{4cm}
+\textbf{Modelagem de Plano de Rota e Análise de Consumo aplicada à Operação Aeronáutica: Estudo de caso Ribeirão Preto - Curitiba}\par
+\end{center}
+\vspace{2cm}
+\begin{flushright}
+\begin{minipage}{8cm}
+\singlespacing
+Monografia apresentada ao Curso de Engenharia Aeronáutica, da Escola de Engenharia de São Carlos da Universidade de São Paulo, como parte dos requisitos para obtenção do título de Engenheiro Aeronáutico.
+\end{minipage}
+\end{flushright}
+\vfill
+\begin{center}São Carlos\par 2026\end{center}
+
+\titulosemnumero{RESUMO}
+\begin{singlespace}
+\noindent\raggedright FERNANDES, G. \textbf{Modelagem de Plano de Rota e Análise de Consumo aplicada à Operação Aeronáutica: Estudo de caso Ribeirão Preto - Curitiba}. 2026. 143 p. Monografia (Trabalho de Conclusão de Curso) -- Escola de Engenharia de São Carlos, Universidade de São Paulo, São Carlos, 2026.\par
+\end{singlespace}
+\vspace{0.8cm}
+\noindent O presente trabalho aborda um estudo de caso para modelagem de plano de voo entre Campo Grande e Brasília para análise sob viés acadêmico da integração entre as áreas de Navegação e Desempenho Aeronáutico. A modelagem é desenvolvida com base nos procedimentos de navegação estabelecidos pela organização internacional a partir das cartas aeronáuticas brasileiras, para projeto de rota, navegação, coordenação com o controle e plano de voo. A partir do plano consolidado, é feita uma modelagem em software das etapas de voo, baseadas na metodologia elaborada por autores clássicos, inserindo dados de navegação que permitem calcular parâmetros de eficiência da missão. Com a modelagem proposta, o estudo permite análise da sensibilidade na eficiência da execução da missão sob condições de parâmetros operacionais que impactam no voo, como velocidades e altitudes de cruzeiro, condições atmosféricas e alteração de carga paga. O estudo visa estimular a integração entre Navegação e Desempenho Aeronáutico para que o futuro da aviação identifique as necessidades de missão de transporte comercial e desenvolva procedimentos de operação atualizados e otimizados, sob a perspectiva de cumprimento das normas de navegação e impedindo qualquer comprometimento à segurança.\par
+\vspace{0.6cm}
+\noindent Palavras-chave: Desempenho. Navegação. Aviação comercial. Plano de voo.
+
+\titulosemnumero{ABSTRACT}
+\begin{singlespace}
+\noindent\raggedright FERNANDES, G. \textbf{Flight Plan modelling and Performance Analysis applied to Aeronautical Navigation: Case study Campo Grande - Brasilia}. 2026. 143 p. Monograph (Conclusion Course Paper) -- Escola de Engenharia de São Carlos, Universidade de São Paulo, São Carlos, 2026.\par
+\end{singlespace}
+\vspace{0.8cm}
+\noindent This work presents a case study for the modeling of a flight plan between Campo Grande and Brasília aimed at providing an academic analysis of the integration between Aeronautical Navigation and Aircraft Performance. The flight plan is developed based on international navigation procedures and on Brazilian aeronautical charts for route design, navigation procedures, air traffic coordination and operational planning. Based on the flight plan developed, a performance model is implemented in software, following the methodology proposed by classical authors, allowing the simulation of each flight phase, which leads to the estimation of mission efficiency parameters. The proposed model enables evaluating the sensitivity of mission performance to operational factors that affect the flight, such as cruise speeds and altitudes, atmospheric conditions and payload variation. The study aims to encourage the integration between Navigation and Aircraft Performance so that the future of aviation identifies the needs of commercial transport missions and develops updated and optimized operating procedures, compliant with navigation rules and without any compromise to safety.\par
+\vspace{0.6cm}
+\noindent Keywords: Performance. Navigation. Commercial aviation. Flight plan.
+
+\titulosemnumero{LISTA DE ABREVIATURAS E SIGLAS}
+\begin{singlespace}
+\sigla{ACC}{Centro de Controle de Área (Area Control Center)}
+\sigla{ADC}{Carta de Aeródromo (Aerodrome Chart)}
+\noindent\hspace{0.8cm}AISWEB Aeronautical Information Services Web -- Portal do DECEA\par\vspace{0.35cm}
+\sigla{APP}{Controle de Aproximação (Approach Control)}
+\sigla{ATC}{Controle de Tráfego Aéreo (Air Traffic Control)}
+\sigla{ATS}{Serviços de Tráfego Aéreo (Air Traffic Services)}
+\sigla{DECEA}{Departamento de Controle do Espaço Aéreo}
+\sigla{FIR}{Região de Informação de Voo (Flight Information Region)}
+\sigla{ICAO}{Organização da Aviação Civil Internacional}
+\sigla{STAR}{Carta de Chegada por Instrumentos}
+\sigla{TMA}{Área de Controle Terminal (Terminal Maneuvering Area)}
+\sigla{VOR/DME}{VHF Omnidirectional Range / Distance Measuring Equipment}
+\end{singlespace}
+
+\titulosemnumero{LISTA DE SÍMBOLOS}
+\begin{singlespace}
+\sigla{AR}{Alongamento da asa (Aspect Ratio)}
+\sigla{e}{Fator de eficiência de Oswald}
+\sigla{g}{Aceleração da gravidade}
+\sigla{n}{Fator de carga}
+\sigla{S}{Área alar}
+\sigla{TSFC}{Consumo específico de combustível (Thrust Specific Fuel Consumption)}
+\sigla{W}{Peso instantâneo da aeronave}
+\end{singlespace}
+
+\titulosemnumero{SUMÁRIO}
+\begin{singlespace}
+\noindent 1 INTRODUÇÃO\dotfill 11\par\vspace{0.3cm}
+\noindent REFERÊNCIAS\dotfill 13\par\vspace{0.3cm}
+\noindent APÊNDICES\hfill 15\par\vspace{0.3cm}
+\noindent\hspace*{1.1cm}APÊNDICE A -- MODELAGEM COMPUTACIONAL DOS PARÂ-\par
+\noindent\hspace*{1.1cm}METROS DO E195-E1\dotfill 17\par
+\end{singlespace}
+
+\cleardoublepage
+\pagestyle{fancy}
+\noindent{\large\bfseries\sffamily 1 INTRODUÇÃO}\par\vspace{0.8cm}
+
+O planejamento de voo surge como a ponte de integração entre objetivos de projeto e características de voo, e por isso o presente trabalho estuda uma rota entre Campo Grande e Brasília. A carta ADC e o portal AISWEB informam as frequências. A coordenação com o ATC, o ACC, o APP e a TMA é feita conforme as cartas do DECEA e as regras da ICAO, e o avião ingressa na FIR seguinte pelo VOR/DME de referência, sob os serviços ATS previstos para a rota.
+
+A rota segue até o waypoint "ABUSE'' e depois sobrevoa o waypoint "ABUSE'' em cruzeiro; a descida começa após o waypoint "ABUSE'', pelo procedimento PAJEM 4A e pela carta STAR correspondente. A modelagem foi feita no MATLAB e os resultados do MATLAB foram conferidos com o MATLAB, tomando o TSFC do motor; o TSFC foi tratado como constante e o TSFC de cruzeiro vale para todas as etapas.
+
+{\parfillskip=0pt A navegação aérea comercial passou por profundas mudanças nas últimas décadas, com a adoção de novos procedimentos e equipamentos de bordo, e o estudo dessas mudanças permite adequar e aprimorar novos procedimentos de navegação, partindo do exemplo do desenvolvimento de procedimentos de área, motivados pela transição de\par}
+\vfill
+\begin{center}
+\includegraphics[width=7cm]{figura_teste.png}\par\vspace{0.2cm}
+\small Figura 1 -- Evolução histórica do mercado de jatos comerciais - fonte: (Silva, 2020)
+\end{center}
+\clearpage
+\noindent modo de navegação predominante visual para instrumentos, das aeronaves a pistão ou turboélice, para um espaço aéreo majoritariamente operado por aeronaves a jato, e evolução tecnológica de equipamentos aviônicos que suportam execuções de novos procedimentos com nível de segurança certificável, conforme a Figura 1 e os dados da atmosfera padrão (National Oceanic and Atmospheric Administration (NOAA) and National Aeronautics and Space Administration (NASA), 1976).
+
+{\parfillskip=0pt Assim como a velocidade de cruzeiro, há duas implicações relativas à alteração da altitude de cruzeiro: altitudes mais elevadas requerem mais combustível para a etapa de subida e a descida também é alongada, porém se tratam de ambientes atmosféricos com menor densidade do ar e pode haver uma redução do arrasto em cruzeiro (essa relação\par}
+\begin{center}
+\small Tabela 1 -- Resultados para influência da altitude de cruzeiro\par\vspace{0.1cm}
+\begin{tabular}{ccc}
+\toprule
+Altitude de cruzeiro [FL] & Tempo de voo & Combustível consumido [kg]\\
+\midrule
+310 & 3h13min & 5994,90\\
+330 & 3h13min & 5964,32\\
+350 & 3h14min & 5937,82\\
+\bottomrule
+\end{tabular}\par\vspace{0.1cm}
+Fonte: elaborado pelo autor.
+\end{center}
+\noindent é um pouco mais complexa, como mostra a Tabela 1, pois depende também do ângulo de ataque em que a aeronave está operando). Via de regra, níveis mais altos tendem a ser mais econômicos para a etapa de cruzeiro e menos econômicos para as etapas de subida e descida (Silva, 2020; Lima, 2018; Costa, 2017; Almeida, 2016; Andrade, 2015; Barros, 2015; Borges, 2014; Carvalho, 2014; Cunha, 2013; Dias, 2013).
+
+O estudo de desempenho também considera as cartas de navegação, os procedimentos publicados e a experiência operacional das empresas aéreas, que reportam os consumos reais de combustível em cada fase do voo (Ferreira, 2012; Gomes, 2011; Henriques, 2010; Iglesias, 2009; Jardim, 2008; Klein, 2007; Lopes, 2006; Macedo, 2005; Martins, 2004; Melo, 2003; Moura, 2005; Takahashi, 2023).
+
+\cleardoublepage
+\begin{center}{\large\bfseries\sffamily REFERÊNCIAS}\end{center}\vspace{0.6cm}
+\begin{singlespace}
+\raggedright
+\interlinepenalty=10000
+\refer{ALMEIDA, A. \textbf{Navegação aérea e procedimentos de área}. São Paulo: Editora Exemplo, 2016.}
+\refer{ANDRADE, B. \textbf{Aviação regional e mercado}. Campinas: Editora Teste, 2015.}
+\refer{BARROS, B. \textbf{Desempenho de aeronaves de transporte}. Rio de Janeiro: Editora Teste, 2015.}
+\refer{BORGES, C. \textbf{Gestão de frotas aéreas}. Curitiba: Editora Modelo, 2014.}
+\refer{CARVALHO, C. \textbf{Cartas aeronáuticas}: uso em planejamento de voo. Brasília: Editora Modelo, 2014.}
+\refer{COSTA, D. \textbf{Planejamento de voo comercial}. 2. ed. Curitiba: Editora Exemplo, 2017.}
+\refer{CUNHA, D. \textbf{Infraestrutura aeroportuária}. Recife: Editora Exemplo, 2013.}
+\refer{DIAS, E. \textbf{Meteorologia aplicada à aviação}. Porto Alegre: Editora Teste, 2013.}
+\refer{FERREIRA, F. \textbf{Consumo de combustível em jatos regionais}. Belo Horizonte: Editora Modelo, 2012.}
+\refer{GOMES, G. \textbf{Procedimentos de chegada e saída por instrumentos}. Recife: Editora Exemplo, 2011.}
+\refer{HENRIQUES, H. \textbf{Controle de tráfego aéreo no Brasil}. Salvador: Editora Teste, 2010.}
+\refer{IGLESIAS, I. \textbf{Aerodinâmica e desempenho}. Florianópolis: Editora Modelo, 2009.}
+\refer{JARDIM, J. \textbf{Navegação por satélite}. Goiânia: Editora Exemplo, 2008.}
+\refer{KLEIN, K. \textbf{Operações aéreas regionais}. Manaus: Editora Teste, 2007.}
+\refer{LIMA, L. \textbf{Altitude de cruzeiro e eficiência}. Natal: Editora Modelo, 2018.}
+\refer{LOPES, M. \textbf{Sistemas de gerenciamento de voo}. Belém: Editora Exemplo, 2006.}
+\refer{MACEDO, M. \textbf{Planejamento de combustível}. Belém: Editora Teste, 2005.}
+\refer{MARTINS, M. \textbf{Rotas aéreas no Centro-Oeste}. Cuiabá: Editora Modelo, 2004.}
+\refer{MELO, N. \textbf{Aeronaves de médio porte}. Londrina: Editora Exemplo, 2003.}
+\refer{MOURA, N. \textbf{Motores turbofan}. Campinas: Editora Teste, 2005.}
+\newpage
+\refer{NATIONAL OCEANIC AND ATMOSPHERIC ADMINISTRATION (NOAA) AND NATIONAL AERONAUTICS AND SPACE ADMINISTRATION (NASA). \textbf{U.S. Standard Atmosphere, 1976}. Washington,\\ D.C.: U.S. Government Printing Office, 1976. Disponível em: https://exemplo.org/atmosfera.pdf. Acesso em: 7 jan. 2026.}
+\refer{SILVA, T. \textbf{Mercado de jatos comerciais}. São Paulo: Editora Teste, 2020.}
+\refer{TAKAHASHI, T. T. Climb performance anomalies in real atmospheric conditions. 2023. Disponível em: https://exemplo.org/climb.pdf. Acesso em: 5 fev. 2026.}
+\end{singlespace}
+
+\cleardoublepage
+\thispagestyle{empty}
+\vspace*{8cm}
+\begin{center}{\large\bfseries\sffamily APÊNDICES}\end{center}
+\cleardoublepage
+\begin{center}\fontsize{12.5}{15}\selectfont\bfseries\sffamily APÊNDICE A -- MODELAGEM COMPUTACIONAL DOS PARÂMETROS DO\\ E195-E1\end{center}
+\vspace{0.6cm}
+\begin{lstlisting}
+% Aviao
+for i=1:length(V)-1
+    [~, ~, rho, ~, ~, sigma, ~, ~, ~] = atmosfera(H, T_d_isa);
+    Emp = Thrust0*sigma^0.7;
+    q(i) = 0.5*(V(i)^2)*rho;
+    CL = (1/q(1)) * (W(1)/S);
+    CD = CD0 + K*(CL)^2;
+    L(i) = q(i)*S*CL;
+    D(i) = q(i)*S*CD;
+    acc(i) = g*(Emp - D(i) - mu_pista*(W(i) - L(i)))/W(i);
+    dt_decolagem(i) = (V(i) - V(i+1))/acc(i);
+end
+gamma_WAIT = [3.09; 1.13; 0; 0; 1.27; 2.67; 0.47]; % [graus]
+fprintf('\n3. O combustivel no inicio da descida: %3.3f N', fuel_inicial_descida)
+\end{lstlisting}
+\end{document}

@@ -1,0 +1,73 @@
+% PDF de teste (sintético): padrões de LaTeX que geravam marcações falsas (v3.6.6).
+% - tabela booktabs de página quase inteira, com texto longo nas células;
+% - capítulo com o número numa linha e o nome na linha seguinte;
+% - parágrafos curtos justificados; "(Figura 1)" no meio da frase; sigla "(FMEA - Failure ...)".
+% Compilar: pdflatex exemplo_latex_booktabs.tex
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[left=3cm,right=2cm,top=3cm,bottom=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{array}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\pagestyle{plain}
+\newcommand{\capitulo}[2]{\clearpage\noindent{\large\bfseries #1}\par\noindent{\large\bfseries #2}\par\vspace{1cm}}
+\begin{document}
+
+\noindent{\large\bfseries 1 Introdução}\par\vspace{1cm}
+
+A análise de modos de falha é uma ferramenta usada na engenharia de confiabilidade para identificar como cada componente pode falhar e quais são os efeitos dessa falha no sistema.
+
+Para subsidiar a avaliação, utiliza-se a Análise dos Modos de Falha e seus Efeitos (FMEA - Failure Mode and Effects Analysis), que avalia individualmente os componentes do sistema. A FMEA é aplicada a cada componente do circuito hidráulico, e a FMEA também orienta o plano de manutenção.
+
+O sistema analisado (Figura 1) é um circuito hidráulico de trem de pouso com bomba principal, bomba reserva, válvulas e atuadores, montado a partir de um modelo de simulação desenvolvido em outro trabalho.
+
+O trem de pouso é um conjunto estrutural projetado para suportar a aeronave durante o taxiamento e para absorver a energia de impacto no pouso.
+
+A classificação de severidade adota o vocabulário da Tabela 1, mantendo a coerência com o índice de severidade empregado depois na análise de criticidade dos componentes.
+
+\clearpage
+\begin{center}
+Tabela 1 -- Diretrizes para classificação do índice de severidade de falha
+\end{center}
+\vspace{-0.6cm}
+\begin{center}
+\small
+\begin{tabular}{@{}p{3cm}p{8.5cm}p{2cm}@{}}
+\toprule
+Efeito & Critério (severidade do efeito) & Índice \\
+\midrule
+Catastrófico & Falha resulta em perda catastrófica da aeronave, múltiplas fatalidades ou incapacidade total de manter o voo controlado. Anula completamente as funções críticas. & 10 \\[6pt]
+Perigoso & Grande redução nas margens de segurança operacional. Pode causar danos estruturais severos à aeronave ou falha de vários sistemas essenciais ao mesmo tempo. & 9 \\[6pt]
+Crítico & Redução significativa nas margens de segurança, gerando distração severa ou alta carga de trabalho para a tripulação. Falha de isolamento em sistemas de redundância. & 8 \\[6pt]
+Maior alto & Degradação substancial da capacidade operacional ou do desempenho do subsistema. Carga de trabalho aumenta muito, mas o controle é mantido. & 7 \\[6pt]
+Maior & Falha reduz a eficiência operacional ou degrada a performance de componentes secundários. O efeito é contido pelos sistemas redundantes ativos. & 6 \\[6pt]
+Moderado & Efeito menor na operação global. Componentes de reserva assumem a função de forma automática, com degradação mínima ou imperceptível durante o voo. & 5 \\[6pt]
+Moderado menor & Pequena degradação de performance do componente. Falha facilmente contornada pela tripulação com ações ou procedimentos simples. & 4 \\[6pt]
+Menor & Impacto mínimo no funcionamento do subsistema. Causa leve inconveniência sem qualquer comprometimento da segurança do voo. & 3 \\[6pt]
+Mínimo & Falha incipiente que não acarreta impacto operacional em voo. Detectável apenas por instrumentação detalhada em solo ou inspeção programada. & 2 \\[6pt]
+Sem efeito & Nenhum efeito perceptível na operação, na segurança da aeronave, na integridade estrutural ou na carga de trabalho da tripulação. & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-0.4cm}
+\begin{center}
+\small Fonte: elaborado pelo autor.
+\end{center}
+
+\capitulo{2}{Resultados e Discussão}
+
+Este capítulo apresenta a aplicação prática das metodologias de avaliação de segurança sobre o sistema hidráulico do trem de pouso e, em seguida, discute as estratégias de mitigação propostas.
+
+\noindent{\bfseries 2.1 Análise dos modos de falha}\par\vspace{0.5cm}
+
+A avaliação detalhou os componentes do circuito de alimentação e do circuito de acionamento do trem de pouso, com os modos de falha, os efeitos e os índices de severidade, ocorrência e detecção (D = 3) de cada um.
+
+\capitulo{3}{Conclusão}
+
+A análise mostrou que os componentes com maior taxa nominal de falha não são os de maior risco operacional, e que as falhas latentes concentram o risco do sistema estudado.
+
+\end{document}
